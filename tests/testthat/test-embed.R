@@ -3,6 +3,10 @@ factory_args <- list(
   embed_openai = list(model = "text-embedding-3-large"),
   embed_azure_openai = list(model = "text-embedding-3-large"),
   embed_databricks = list(model = "databricks-gte-large-en"),
+  embed_snowflake = list(
+    account = "acct",
+    model = "snowflake-arctic-embed-l-v2.0"
+  ),
   embed_google_gemini = list(model = "text-embedding-004"),
   embed_google_vertex = list(
     model = "text-embedding-005",

@@ -24,6 +24,12 @@ embed_snowflake <- function(
   api_args = list(),
   batch_size = 512L
 ) {
+  if (missing(x) || is.null(x)) {
+    args <- capture_args()
+    fn <- partial(quote(ragnar::embed_snowflake), alist(x = ), args)
+    return(fn)
+  }
+
   if (is.data.frame(x)) {
     x[["embedding"]] <- Recall(
       x[["text"]],
