@@ -1,7 +1,7 @@
 # ragnar (development version)
 
 -   `embed_databricks()` now passes the `workspace` argument to the cached
-    credentials helper on every call, not just the first.
+    credentials helper on every call, not just the first (#225).
 
 # ragnar 0.4.0
 
