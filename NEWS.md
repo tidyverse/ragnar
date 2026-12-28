@@ -1,5 +1,9 @@
 # ragnar (development version)
 
+-   `embed_snowflake()` now returns a function when `x` is missing or `NULL`,
+    like the other `embed_*()` functions, so it can be passed to
+    `ragnar_store_create(embed = )` (#226).
+
 # ragnar 0.4.0
 
 ## Breaking changes

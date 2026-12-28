@@ -133,11 +133,15 @@ capture_args <- function(omit_default_values = TRUE) {
   if (omit_default_values) {
     default_args <- as.list(formals(fn))[names(args)]
     default_args <- default_args[!map_lgl(default_args, is_missing)]
-    default_args <- lapply(
-      default_args,
-      eval,
-      envir = new.env(parent = environment(fn))
-    )
+    # Defaults like `snowflake_account()` can error when unset; keep the
+    # supplied value in that case.
+    unavailable <- new.env()
+    default_args <- lapply(default_args, function(default) {
+      tryCatch(
+        eval(default, envir = new.env(parent = environment(fn))),
+        error = function(e) unavailable
+      )
+    })
     for (nm in names(default_args)) {
       if (identical(default_args[[nm]], args[[nm]])) args[[nm]] <- NULL
     }
