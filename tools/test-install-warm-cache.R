@@ -8,24 +8,28 @@ local({
   on.exit(unlink(root, recursive = TRUE), add = TRUE)
   lib <- file.path(root, "library")
   dir.create(lib)
-  python_path <- file.path(root, "python")
-  dir.create(python_path)
-  marker <- file.path(root, "python-imported")
+
+  # configure runs in the source directory. Reticulate searches the working
+  # directory first, even when the virtual environment takes precedence over
+  # PYTHONPATH.
+  untar(source_package, exdir = root)
+  src <- file.path(root, "ragnar")
+  marker <- file.path(src, "python-imported")
+
+  # Model the native-process termination seen on CRAN. Unlike an R/Python
+  # exception, os._exit() cannot be caught by try(import(...)).
   writeLines(c(
     "import os",
     "from pathlib import Path",
-    "Path(os.environ['RAGNAR_TEST_PYTHON_MARKER']).touch()",
+    "Path(__file__).with_name('python-imported').touch()",
     "os._exit(86)"
-  ), file.path(python_path, "markitdown.py"))
+  ), file.path(src, "markitdown.py"))
 
-  # This module models the native-process termination seen on CRAN. Unlike an
-  # R/Python exception, os._exit() cannot be caught by try(import(...)).
-  Sys.setenv(PYTHONPATH = python_path, RAGNAR_TEST_PYTHON_MARKER = marker)
   r <- file.path(R.home("bin"), if (.Platform$OS.type == "windows") "R.exe" else "R")
   log <- file.path(root, "install.log")
   status <- system2(r, c(
     "CMD", "INSTALL", shQuote(paste0("--library=", lib)),
-    shQuote(normalizePath(source_package, mustWork = TRUE))
+    shQuote(src)
   ), stdout = log, stderr = log)
   output <- readLines(log, warn = FALSE)
   cat(output, sep = "\n")
@@ -38,6 +42,7 @@ local({
 
   script <- file.path(root, "load.R")
   writeLines(c(
+    paste0("setwd(", deparse(src), ")"),
     paste0(".libPaths(c(", deparse(lib), ", .libPaths()))"),
     "library(ragnar)",
     "stopifnot(!reticulate::py_available(initialize = FALSE))",
@@ -54,7 +59,6 @@ local({
   cat("Loading and Markdown chunking did not initialize Python.\n")
 
   # A successful install must also leave real document conversion working.
-  Sys.unsetenv(c("PYTHONPATH", "RAGNAR_TEST_PYTHON_MARKER"))
   html <- file.path(root, "document.html")
   writeLines("<html><body><h1>Heading</h1><p>Some text.</p></body></html>", html)
   writeLines(c(
