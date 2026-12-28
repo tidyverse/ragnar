@@ -209,7 +209,12 @@ markdown_chunk <- function(
 markdown_node_positions <- function(md, type = NULL, text = FALSE) {
   check_string(md)
   if (md == "") {
-    return(data_frame(type = character(), start = integer(), end = integer()))
+    return(data_frame(
+      type = character(),
+      start = integer(),
+      end = integer(),
+      level = integer()
+    ))
   }
 
   doc <- md |>
@@ -226,7 +231,12 @@ markdown_node_positions <- function(md, type = NULL, text = FALSE) {
 
   df <- data_frame(
     type = elements |> xml_name(),
-    sourcepos = elements |> xml_attr("sourcepos")
+    sourcepos = elements |> xml_attr("sourcepos"),
+    # CommonMark reports heading level for both ATX (`##`) and setext
+    # (`Title` / `-----`) headings. Other nodes have no level attribute.
+    level = elements |>
+      xml_attr("level") |>
+      as.integer()
   )
 
   if (length(type)) {
@@ -365,10 +375,7 @@ markdown_headings <- function(
 ) {
   md_positions |>
     filter(type == "heading") |>
-    mutate(
-      text = stri_sub(md, start, end),
-      level = stri_locate_first_regex(text, "[^#]")[, "start"] - 1L
-    )
+    mutate(text = stri_sub(md, start, end))
 }
 
 

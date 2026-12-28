@@ -1,5 +1,7 @@
 # ragnar (development version)
 
+-   `markdown_chunk()` now recognizes setext headings when building heading
+    context and `segment_by_heading_levels` boundaries (@dcaayushd, #ISSUE_NUMBER).
 -   `embed_databricks()` now passes the `workspace` argument to the cached
     credentials helper on every call, not just the first (#225).
 

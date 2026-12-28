@@ -64,3 +64,74 @@ test_that("markdown_chunk() handles NFD combining characters correctly", {
   # preceding one, which would indicate the end offset ran past the segment.
   expect_true(any(grepl("TEST 2", chunks$text, fixed = TRUE)))
 })
+
+test_that("markdown_chunk() records setext headings in context", {
+  md <- paste(
+    "Title",
+    "=====",
+    "",
+    "Intro paragraph that is long enough to split.",
+    "",
+    "Section",
+    "-------",
+    "",
+    "Body text under the section that is also long enough to split.",
+    "A second sentence keeps this paragraph going.",
+    sep = "\n"
+  )
+
+  chunks <- markdown_chunk(md, target_size = 40, target_overlap = 0)
+  # Context lists headings already in scope at the chunk start, not a heading
+  # that begins the chunk itself.
+  body_chunks <- chunks[grepl("second sentence", chunks$text, fixed = TRUE), ]
+  expect_gt(nrow(body_chunks), 0)
+  expect_true(all(grepl("Title", body_chunks$context, fixed = TRUE)))
+  expect_true(all(grepl("Section", body_chunks$context, fixed = TRUE)))
+})
+
+test_that("markdown_chunk() keeps parent ATX context after a setext heading", {
+  md <- paste(
+    "# Title",
+    "",
+    "Intro paragraph that is long enough to split.",
+    "",
+    "Section",
+    "-------",
+    "",
+    "Body text under the section that is also long enough to split.",
+    "A second sentence keeps this paragraph going.",
+    sep = "\n"
+  )
+
+  chunks <- markdown_chunk(md, target_size = 40, target_overlap = 0)
+  body_chunks <- chunks[grepl("second sentence", chunks$text, fixed = TRUE), ]
+  expect_gt(nrow(body_chunks), 0)
+  expect_true(all(grepl("# Title", body_chunks$context, fixed = TRUE)))
+  expect_true(all(grepl("Section", body_chunks$context, fixed = TRUE)))
+})
+
+test_that("markdown_chunk() segments on setext heading levels", {
+  md <- paste(
+    "Title",
+    "=====",
+    "",
+    "Intro paragraph.",
+    "",
+    "Section",
+    "-------",
+    "",
+    "Body text under the section.",
+    sep = "\n"
+  )
+
+  chunks <- markdown_chunk(
+    md,
+    target_size = NA,
+    segment_by_heading_levels = 1:2
+  )
+
+  expect_equal(nrow(chunks), 2)
+  expect_true(grepl("Intro paragraph", chunks$text[[1]], fixed = TRUE))
+  expect_false(grepl("Body text under the section", chunks$text[[1]], fixed = TRUE))
+  expect_true(grepl("Body text under the section", chunks$text[[2]], fixed = TRUE))
+})
