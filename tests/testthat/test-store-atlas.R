@@ -10,6 +10,7 @@ test_that("ragnar_store_atlas() serves projected store embeddings", {
   server_run <- server_run_patch$start()
   withr::defer(server_run_patch$stop())
   TestClient <- reticulate::import("starlette.testclient")$TestClient
+  open_stream <- reticulate::import("pyarrow.ipc")$open_stream
 
   lapply(c(1L, 20L), function(n) {
     store <- ragnar_store_create(
@@ -29,11 +30,11 @@ test_that("ragnar_store_atlas() serves projected store embeddings", {
     columns <- metadata$props$data
     expect_type(columns, "list")
     response <- client$post("/data/query", json = reticulate::dict(
-      type = "json",
+      type = "arrow",
       sql = "SELECT * FROM dataset ORDER BY _row_index"
     ))
-    expect_equal(response$status_code, 200L)
-    data <- response$json()
+    expect_equal(response$status_code, 200L, info = response$text)
+    data <- open_stream(response$content)$read_all()$to_pylist()
 
     expect_length(data, n)
     expect_identical(vapply(data, `[[`, "", columns$text), text)
