@@ -2,6 +2,11 @@
 
 ## ragnar (development version)
 
+- [`embed_databricks()`](https://ragnar.tidyverse.org/dev/reference/embed_databricks.md)
+  now passes the `workspace` argument to the cached credentials helper
+  on every call, not just the first
+  ([\#225](https://github.com/tidyverse/ragnar/issues/225)).
+
 ## ragnar 0.4.0
 
 CRAN release: 2026-11-10

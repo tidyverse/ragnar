@@ -201,13 +201,11 @@ links <- ragnar_find_links(
   get_timestamps = TRUE,
   metadata = TRUE
 )
-#> ⠙ Finding links: 33 | On queue: 27 | Current depth: 1 | [2s]
-#> ⠹ Finding links: 61 | On queue: 0 | Current depth: 1 | [4s]
-#> [working] (1220 + 0) -> 10 -> 147 | ■■■■                              …
-#> [working] (745 + 0) -> 10 -> 622 | ■■■■■■■■■■■■■■■                   4…
-#> [working] (246 + 0) -> 10 -> 1121 | ■■■■■■■■■■■■■■■■■■■■■■■■■         …
+#> ⠙ Finding links: 47 | On queue: 13 | Current depth: 1 | [2s]
+#> ⠹ Finding links: 61 | On queue: 0 | Current depth: 1 | [3s]
+#> [working] (827 + 0) -> 11 -> 539 | ■■■■■■■■■■■■■                     3…
 #> [working] (0 + 0) -> 0 -> 1377 | ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100%
-#> ⠹ Finding links: 61 | On queue: 0 | Current depth: 1 | [4s]
+#> ⠹ Finding links: 61 | On queue: 0 | Current depth: 1 | [3s]
 
 links$last_modified
 #>    [1] "2026-12-22 15:21:43 UTC" "2026-12-22 15:13:50 UTC"
