@@ -86,18 +86,17 @@ databricks_workspace <- function() {
 }
 
 default_databricks_credentials <- function(workspace) {
-  if (!is.null(the$default_databricks_credentials)) {
-    return(the$default_databricks_credentials())
+  if (is.null(the$default_databricks_credentials)) {
+    check_installed(
+      "ellmer",
+      "for Databricks credential management",
+      call = quote(embed_databricks())
+    )
+    the$default_databricks_credentials <- get(
+      "default_databricks_credentials",
+      envir = asNamespace("ellmer")
+    )
   }
-  check_installed(
-    "ellmer",
-    "for Databricks credential management",
-    call = quote(embed_databricks())
-  )
-  the$default_databricks_credentials <- get(
-    "default_databricks_credentials",
-    envir = asNamespace("ellmer")
-  )
   the$default_databricks_credentials(workspace)
 }
 
