@@ -101,8 +101,8 @@ text |>
   str()
 #> Error in req_perform(req): Failed to perform HTTP request.
 #> Caused by error in `curl::curl_fetch_memory()`:
-#> ! Couldn't connect to server [localhost]:
-#> Failed to connect to localhost port 11434 after 0 ms: Couldn't connect to server
+#> ! Could not connect to server [localhost]:
+#> Failed to connect to localhost port 11434 after 0 ms: Could not connect to server
 
 text |>
   embed_openai() |>

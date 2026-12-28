@@ -56,7 +56,7 @@ store <- ragnar_store_create(
   embed = embed_ollama()
 )
 #> duckdb keeps downloaded extensions and secrets in a temporary directory:
-#> ℹ /tmp/RtmpQJrG5p/duckdb
+#> ℹ /tmp/RtmpEMCBE8/duckdb
 #> This is removed when the R session ends.
 #> • Extensions are re-downloaded each session.
 #> • Secrets are lost.
@@ -65,8 +65,8 @@ store <- ragnar_store_create(
 #> ℹ See ?duckdb_storage for details and alternatives.
 #> Error in req_perform(req): Failed to perform HTTP request.
 #> Caused by error in `curl::curl_fetch_memory()`:
-#> ! Couldn't connect to server [localhost]:
-#> Failed to connect to localhost port 11434 after 0 ms: Couldn't connect to server
+#> ! Could not connect to server [localhost]:
+#> Failed to connect to localhost port 11434 after 0 ms: Could not connect to server
 
 # Read and embed a chapter from R for Data Science
 chunks <- "https://r4ds.hadley.nz/data-transform.html" |>

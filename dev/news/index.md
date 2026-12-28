@@ -4,6 +4,8 @@
 
 ## ragnar 0.4.0
 
+CRAN release: 2026-11-10
+
 ### Breaking changes
 
 - [`ragnar_read()`](https://ragnar.tidyverse.org/dev/reference/ragnar_read.md),

@@ -35,7 +35,8 @@ ragnar_store_connect(location, ..., read_only = TRUE)
   deserialized in new R sessions, so it cannot reference to any objects
   in the global or parent environments. Make sure to namespace all
   function calls with `::`. If additional R objects must be available in
-  the function, you can optionally supply a `carrier::crate()` with
+  the function, you can optionally supply a
+  [`carrier::crate()`](https://rdrr.io/pkg/carrier/man/crate.html) with
   packaged data. It can also be `NULL` for stores that don't need to
   embed their texts, for example, if only using FTS algorithms such as
   [`ragnar_retrieve_bm25()`](https://ragnar.tidyverse.org/dev/reference/ragnar_retrieve_bm25.md).
@@ -154,7 +155,7 @@ store <- ragnar_store_create(
   version = 1
 )
 #> duckdb keeps downloaded extensions and secrets in a temporary directory:
-#> ℹ /tmp/RtmpQJrG5p/duckdb
+#> ℹ /tmp/RtmpEMCBE8/duckdb
 #> This is removed when the R session ends.
 #> • Extensions are re-downloaded each session.
 #> • Secrets are lost.
@@ -171,7 +172,7 @@ store <- ragnar_store_create(
   version = 1
 )
 #> duckdb keeps downloaded extensions and secrets in a temporary directory:
-#> ℹ /tmp/RtmpQJrG5p/duckdb
+#> ℹ /tmp/RtmpEMCBE8/duckdb
 #> This is removed when the R session ends.
 #> • Extensions are re-downloaded each session.
 #> • Secrets are lost.
@@ -189,7 +190,7 @@ store <- ragnar_store_create(
   version = 1
 )
 #> duckdb keeps downloaded extensions and secrets in a temporary directory:
-#> ℹ /tmp/RtmpQJrG5p/duckdb
+#> ℹ /tmp/RtmpEMCBE8/duckdb
 #> This is removed when the R session ends.
 #> • Extensions are re-downloaded each session.
 #> • Secrets are lost.
@@ -204,7 +205,7 @@ store <- ragnar_store_create(
   embed = NULL
 )
 #> duckdb keeps downloaded extensions and secrets in a temporary directory:
-#> ℹ /tmp/RtmpQJrG5p/duckdb
+#> ℹ /tmp/RtmpEMCBE8/duckdb
 #> This is removed when the R session ends.
 #> • Extensions are re-downloaded each session.
 #> • Secrets are lost.

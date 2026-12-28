@@ -36,7 +36,7 @@ embed_bedrock(x, model, profile = "", api_args = list())
 - profile:
 
   AWS profile to use. It's passed to
-  [paws.common::locate_credentials](https://paws-r.r-universe.dev/paws.common/reference/locate_credentials.html)
+  [paws.common::locate_credentials](https://rdrr.io/pkg/paws.common/man/locate_credentials.html)
   to locate AWS credentials.
 
 - api_args:
