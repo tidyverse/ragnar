@@ -18,6 +18,9 @@ ragnartools.markitdown <- NULL
   reticulate::py_require(
     c(
       "markitdown[all]",
+      # read_as_markdown() can load NumPy before ragnar_store_atlas() runs.
+      # Remove this constraint once Numba supports NumPy 2.6.
+      if (!reticulate::py_available(initialize = FALSE)) "numpy<2.6",
       # Newer ONNX Runtime wheels fail to import on CRAN's Windows builders.
       "onnxruntime<=1.20.1; sys_platform == 'win32'"
     ),
