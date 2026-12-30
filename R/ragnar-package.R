@@ -18,6 +18,9 @@ ragnartools.markitdown <- NULL
   reticulate::py_require(
     c(
       "markitdown[all]",
+      # Atlas uses Numba, which needs NumPy < 2.6. Once Python starts,
+      # reticulate can't change the NumPy requirement.
+      if (!reticulate::py_available()) "numpy<2.6",
       # Newer ONNX Runtime wheels fail to import on CRAN's Windows builders.
       "onnxruntime<=1.20.1; sys_platform == 'win32'"
     ),

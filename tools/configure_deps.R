@@ -17,7 +17,8 @@ load_python_in_subprocess <- function() {
       "Sys.setenv(RETICULATE_PYTHON = 'managed', ORT_DISABLE_TELEMETRY = '1')",
       # Keep dependency constraints in sync with .onLoad().
       "reticulate::py_require(",
-      "  c('markitdown[all]', 'onnxruntime<=1.20.1; sys_platform == \"win32\"'),",
+      "  c('markitdown[all]', 'numpy<2.6',",
+      "    'onnxruntime<=1.20.1; sys_platform == \"win32\"'),",
       "  python_version = '<3.14')",
       "print(reticulate::py_config())",
       "reticulate::import('markitdown')"
