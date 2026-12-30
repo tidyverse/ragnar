@@ -209,3 +209,37 @@ test_that("retrieve works when the store contains documents without origin", {
   ret <- ragnar_retrieve(store, "laboris")
   expect_equal(nrow(ret), 1)
 })
+
+test_that("chunks_deoverlap() merges nested overlapping ranges", {
+  skip_on_cran()
+  skip_if_cant_load_duckdb_extensions()
+
+  doc <- MarkdownDocument(
+    paste(rep("abcdefghij", 20), collapse = ""),
+    origin = "doc"
+  )
+  chunks <- MarkdownDocumentChunks(
+    tibble::tibble(
+      start = c(1L, 10L, 30L),
+      end = c(100L, 20L, 40L),
+      context = c("outer", "inner", "later"),
+      text = substring(doc, c(1L, 10L, 30L), c(100L, 20L, 40L))
+    ),
+    document = doc
+  )
+
+  store <- ragnar_store_create(
+    embed = \(x) matrix(1, nrow = length(x), ncol = 2)
+  )
+  ragnar_store_insert(store, chunks)
+  ragnar_store_build_index(store)
+
+  retrieved <- ragnar_retrieve(store, "abc", top_k = 5, deoverlap = FALSE)
+  expect_equal(nrow(retrieved), 3L)
+
+  deoverlapped <- chunks_deoverlap(store, retrieved)
+  expect_equal(nrow(deoverlapped), 1L)
+  expect_equal(deoverlapped$start, 1L)
+  expect_equal(deoverlapped$end, 100L)
+  expect_equal(deoverlapped$text, substring(as.character(doc), 1L, 100L))
+})

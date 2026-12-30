@@ -620,13 +620,15 @@ chunks_deoverlap <- function(store, chunks) {
     arrange(origin, doc_id, start) |>
     mutate(
       .by = c(origin, doc_id),
-      overlap_grp = cumsum(start > lag(end, default = -1L))
+      # Use the furthest end seen so far so a nested chunk cannot split a
+      # later chunk that still overlaps an earlier, longer range.
+      overlap_grp = cumsum(start > lag(cummax(end), default = -1L))
     ) |>
     summarize(
       .by = c(origin, doc_id, overlap_grp),
       origin = first_elt(origin),
       start = first_elt(start),
-      end = last_elt(end),
+      end = if (length(end)) max(end) else end,
       context = first_elt(context),
       across(
         -all_of(c("start", "end", "context", "text")),
