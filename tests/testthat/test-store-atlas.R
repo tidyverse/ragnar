@@ -3,6 +3,9 @@ test_that("ragnar_store_atlas() serves projected store embeddings", {
   skip_if_offline()
   skip_if_not_installed("nanoarrow", minimum_version = "0.8.0")
 
+  # Document conversion can load NumPy before Atlas is requested.
+  read_as_markdown(system.file("extdata", "vectors.html", package = "ragnar"))
+
   reticulate::py_require(c("embedding-atlas>=0.20.0", "nanoarrow"))
   mock <- reticulate::import("unittest.mock")
   # Exercise the real projection and HTTP app without starting a blocking server.

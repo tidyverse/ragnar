@@ -200,8 +200,7 @@ vec_frame_flattened_tree_impl <-
 #' @keywords internal
 #'
 #' @examples
-#' file <- tempfile(fileext = ".html")
-#' download.file("https://r4ds.hadley.nz/base-R.html", file, quiet = TRUE)
+#' file <- system.file("extdata", "vectors.html", package = "ragnar")
 #'
 #' # with no arguments, returns a single string of the text.
 #' file |> ragnar_read_document() |> str()
@@ -223,18 +222,18 @@ vec_frame_flattened_tree_impl <-
 #'     frame_by_tags = c("h1", "h2", "h3")
 #'   )
 #'
-#' # Example workflow adding context to each chunk
+#' # Add context to each chunk by including its headings as Markdown
+#' template <- r"(
+#'   # {h1}
+#'   ## {h2}
+#'   ### {h3}
+#'
+#'   {text}
+#'   )"
 #' file |>
 #'   ragnar_read_document(frame_by_tags = c("h1", "h2", "h3")) |>
-#'   glue::glue_data(r"--(
-#'     ## Excerpt from the book "R for Data Science (2e)"
-#'     chapter: {h1}
-#'     section: {h2}
-#'     content: {text}
-#'
-#'     )--") |>
-#'     # inspect
-#'     _[6:7] |> cat(sep = "\n~~~~~~~~~~~\n")
+#'   glue::glue_data(template) |>
+#'   cat(sep = "\n~~~~~~~~~~~\n")
 #'
 #' # Advanced example of postprocessing the output of ragnar_read_document()
 #' # to wrap code blocks in backticks, markdown style
@@ -252,19 +251,10 @@ vec_frame_flattened_tree_impl <-
 #'                   text)) |>
 #'   group_by(h1, h2, h3) |>
 #'   summarise(text = str_flatten(text, "\n"), .groups = "drop") |>
-#'   glue::glue_data(r"--(
-#'     # Excerpt from the book "R for Data Science (2e)"
-#'     chapter: {h1}
-#'     section: {h2}
-#'     content: {text}
+#'   glue::glue_data(template) |>
+#'   cat(sep = "\n~~~~~~~~~~~\n")
 #'
-#'     )--") |>
-#'     # inspect
-#'     _[9:10] |> cat(sep = "\n~~~~~~~~~~~\n")
-#'
-#' # Example of preprocessing the input to ragnar_read_document()
-#' # to wrap code in backticks, markdown style
-#' # same outcome as above, except via pre processing instead of post processing.
+#' # Preprocess the HTML to wrap both code blocks and inline code in backticks
 #' file |>
 #'   read_html() |>
 #'   (\(doc) {
@@ -282,13 +272,8 @@ vec_frame_flattened_tree_impl <-
 #'     doc
 #'   })() |>
 #'   ragnar_read_document(frame_by_tags = c("h1", "h2", "h3")) |>
-#'   glue::glue_data(r"--(
-#'     # Excerpt from the book "R for Data Science (2e)"
-#'     chapter: {h1}
-#'     section: {h2}
-#'     content: {text}
-#'
-#'     )--") |> _[6]
+#'   glue::glue_data(template) |>
+#'   cat(sep = "\n~~~~~~~~~~~\n")
 ragnar_read_document <- function(
   x,
   ...,

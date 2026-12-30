@@ -46,8 +46,7 @@ data frame, otherwise, the markdown is returned as a string.
 }
 \examples{
 \dontshow{if (reticulate::py_available()) withAutoprint(\{ # examplesIf}
-file <- tempfile(fileext = ".html")
-download.file("https://r4ds.hadley.nz/base-R.html", file, quiet = TRUE)
+file <- system.file("extdata", "vectors.html", package = "ragnar")
 
 # with no arguments, returns a single row data frame.
 # the markdown content is in the `text` column.
@@ -70,18 +69,18 @@ file |>
     frame_by_tags = c("h1", "h2", "h3")
   )
 
-# Example workflow adding context to each chunk
+# Add context to each chunk by including its Markdown headings
+template <- r"(
+  {h1}
+  {h2}
+  {h3}
+
+  {text}
+  )"
 file |>
   ragnar_read(frame_by_tags = c("h1", "h2", "h3")) |>
-  glue::glue_data(r"--(
-    ## Excerpt from the book "R for Data Science (2e)"
-    chapter: {h1}
-    section: {h2}
-    content: {text}
-
-    )--") |>
-  # inspect
-  _[6:7] |> cat(sep = "\n~~~~~~~~~~~\n")
+  glue::glue_data(template) |>
+  cat(sep = "\n~~~~~~~~~~~\n")
 
 # Advanced example of postprocessing the output of ragnar_read()
 # to add language to code blocks, markdown style
@@ -98,15 +97,8 @@ file |>
   ) |>
   group_by(h1, h2, h3) |>
   summarise(text = str_flatten(text, "\n\n"), .groups = "drop") |>
-  glue::glue_data(r"--(
-    # Excerpt from the book "R for Data Science (2e)"
-    chapter: {h1}
-    section: {h2}
-    content: {text}
-
-    )--") |>
-  # inspect
-  _[9:10] |> cat(sep = "\n~~~~~~~~~~~\n")
+  glue::glue_data(template) |>
+  cat(sep = "\n~~~~~~~~~~~\n")
 \dontshow{\}) # examplesIf}
 }
 \keyword{internal}
