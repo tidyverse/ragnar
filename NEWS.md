@@ -1,5 +1,7 @@
 # ragnar (development version)
 
+-   `chunks_deoverlap()` now keeps the full span of nested overlapping chunks
+    instead of truncating to the last nested range.
 -   `embed_databricks()` now passes the `workspace` argument to the cached
     credentials helper on every call, not just the first (#225).
 
